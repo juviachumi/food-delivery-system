@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Foodly Welcome</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    overflow:hidden;
+}
+
+/* SLIDER */
+
+.slider{
+    width:300vw;
+    height:100vh;
+    display:flex;
+    transition:0.7s;
+}
+
+/* EACH SLIDE */
+
+.slide{
+    width:100vw;
+    height:100vh;
+
+    flex-shrink:0;
+
+    position:relative;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:60px;
+
+    overflow:hidden;
+}
+
+/* DARK OVERLAY */
+
+.slide::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    z-index:1;
+}
+
+/* BACKGROUNDS */
+
+.slide1{
+    background:
+    url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1600&auto=format&fit=crop')
+    center/cover no-repeat;
+}
+
+.slide2{
+    background:
+    url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1600&auto=format&fit=crop')
+    center/cover no-repeat;
+}
+
+.slide3{
+    background:
+    url('https://images.unsplash.com/photo-1557872943-16a5ac26437e?q=80&w=1600&auto=format&fit=crop')
+    center/cover no-repeat;
+}
+
+/* TOP BAR */
+
+.top-bar{
+    position:absolute;
+    top:30px;
+    left:40px;
+    right:40px;
+
+    z-index:5;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.lines{
+    display:flex;
+    gap:12px;
+}
+
+.line{
+    width:80px;
+    height:5px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.3);
+}
+
+.active{
+    background:#ffd000;
+}
+
+.skip-btn{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* CONTENT */
+
+.center-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    width:100%;
+    z-index:2;
+    gap:50px;
+}
+
+.text-content{
+    width:50%;
+}
+
+.text-content h1{
+    font-size:70px;
+    line-height:1.2;
+    margin-bottom:25px;
+    color:white;
+}
+
+.text-content p{
+    font-size:24px;
+    color:#ddd;
+    margin-bottom:40px;
+}
+
+/* BUTTON */
+
+.start-btn a{
+    display:inline-block;
+    background:#ffd000;
+    color:black;
+    text-decoration:none;
+    padding:20px 45px;
+    border-radius:50px;
+    font-size:22px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.start-btn a:hover{
+    background:#ffbf00;
+    transform:scale(1.05);
+}
+
+/* FOOD IMAGE */
+
+.food-box{
+    width:50%;
+    display:flex;
+    justify-content:center;
+}
+
+.food-box img{
+    width:100%;
+    max-width:650px;
+
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* ARROWS */
+
+.arrow-btn{
+    position:absolute;
+
+    top:50%;
+    transform:translateY(-50%);
+
+    width:70px;
+    height:70px;
+
+    border-radius:50%;
+    border:2px solid #ffd000;
+
+    background:rgba(0,0,0,0.3);
+
+    color:#ffd000;
+
+    font-size:40px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    z-index:10;
+
+    transition:0.3s;
+}
+
+.arrow-btn:hover{
+    background:#ffd000;
+    color:black;
+}
+
+.prev-btn{
+    left:30px;
+}
+
+.next-btn{
+    right:30px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .slide{
+        padding:25px;
+    }
+
+    .center-content{
+        flex-direction:column;
+        justify-content:center;
+        text-align:center;
+    }
+
+    .text-content{
+        width:100%;
+        order:2;
+    }
+
+    .food-box{
+        width:100%;
+        order:1;
+    }
+
+    .food-box img{
+        max-width:300px;
+    }
+
+    .text-content h1{
+        font-size:38px;
+    }
+
+    .text-content p{
+        font-size:18px;
+    }
+
+    .start-btn a{
+        width:100%;
+        display:block;
+        font-size:18px;
+    }
+
+    .line{
+        width:50px;
+    }
+
+    .arrow-btn{
+        width:55px;
+        height:55px;
+        font-size:28px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="slider" id="slider">
+
+    <!-- SLIDE 1 -->
+
+    <div class="slide slide1">
+
+        <div class="top-bar">
+
+            <div class="lines">
+                <div class="line active"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+
+            <a href="menu.php" class="skip-btn">
+                Skip
+            </a>
+
+        </div>
+
+        <div class="center-content">
+
+            <div class="text-content">
+
+                <h1>
+                    Order great food <br>
+                    near you with Foodly!
+                </h1>
+
+                <p>
+                    Fast, fresh meals delivered to your doorstep anytime.
+                </p>
+
+                <div class="start-btn">
+
+                    <a href="signup.php">
+                        Get Started
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="food-box">
+
+                <img src="https://media.istockphoto.com/id/2061716709/photo/grilled-rib-burger.jpg?s=612x612&w=0&k=20&c=y5TRVjUwH4NqB2Bq70v3Q1XbS3v8M8m1Q3s9m6Y9M8Q=">
+
+            </div>
+
+        </div>
+
+        <div class="arrow-btn next-btn" onclick="nextSlide()">
+            ›
+        </div>
+
+    </div>
+
+    <!-- SLIDE 2 -->
+
+    <div class="slide slide2">
+
+        <div class="top-bar">
+
+            <div class="lines">
+                <div class="line"></div>
+                <div class="line active"></div>
+                <div class="line"></div>
+            </div>
+
+            <a href="menu.php" class="skip-btn">
+                Skip
+            </a>
+
+        </div>
+
+        <div class="center-content">
+
+            <div class="text-content">
+
+                <h1>
+                    Fresh Pizza <br>
+                    Delivered Hot!
+                </h1>
+
+                <p>
+                    Crispy crust, cheesy toppings and delicious flavor.
+                </p>
+
+                <div class="start-btn">
+
+                    <a href="signup.html">
+                        Continue
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="food-box">
+
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop">
+
+            </div>
+
+        </div>
+
+        <div class="arrow-btn prev-btn" onclick="prevSlide()">
+            ‹
+        </div>
+
+        <div class="arrow-btn next-btn" onclick="nextSlide()">
+            ›
+        </div>
+
+    </div>
+
+    <!-- SLIDE 3 -->
+
+    <div class="slide slide3">
+
+        <div class="top-bar">
+
+            <div class="lines">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line active"></div>
+            </div>
+
+            <a href="menu.php" class="skip-btn">
+                Skip
+            </a>
+
+        </div>
+
+        <div class="center-content">
+
+            <div class="text-content">
+
+                <h1>
+                    Enjoy Delicious <br>
+                    Ramen Bowls
+                </h1>
+
+                <p>
+                    Warm noodles and authentic Japanese flavors anytime.
+                </p>
+
+                <div class="start-btn">
+
+                    <a href="signup.html">
+                        Start Now
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="food-box">
+
+                <img src="https://images.unsplash.com/photo-1557872943-16a5ac26437e?q=80&w=1200&auto=format&fit=crop">
+
+            </div>
+
+        </div>
+
+        <div class="arrow-btn prev-btn" onclick="prevSlide()">
+            ‹
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentSlide = 0;
+
+function updateSlider(){
+
+    document.getElementById("slider").style.transform =
+    "translateX(-" + (currentSlide * 100) + "vw)";
+}
+
+function nextSlide(){
+
+    if(currentSlide < 2){
+
+        currentSlide++;
+
+        updateSlider();
+
+    }
+
+}
+
+function prevSlide(){
+
+    if(currentSlide > 0){
+
+        currentSlide--;
+
+        updateSlider();
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
